@@ -1,1 +1,0 @@
-## General Git usage conventions
