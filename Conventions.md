@@ -119,6 +119,21 @@ ProcessItem(item);
 - For inputs use the most restrictive collection type possible, for example IReadOnlyCollection / IReadOnlyList / IEnumerable as inputs to methods when the inputs should be immutable.
 - For outputs, if passing ownership of the returned container to the owner, prefer IList over IEnumerable. If not transferring ownership, prefer the most restrictive option.
 
+### Primary Constructors
+Starting from C# 12, support for so-called primary constructors has been introduced, allowing the declaration of constructors whose parameters are accessible throughout the entire body of the class.
+
+**Example:**
+```c#
+public readonly struct Distance(double dx, double dy)
+{
+    public readonly double Magnitude { get; } = Math.Sqrt(dx * dx + dy * dy);
+    public readonly double Direction { get; } = Math.Atan2(dy, dx);
+}
+```
+
+- Used exclusively in structs and records, assuming a single constructor with parameters.
+- Explicit constructors are used in classes.
+
 
 ## <a id="Godot"></a>Godot Conventions
 These conventions take precedence over [General C# code conventions](#General).
