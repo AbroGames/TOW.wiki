@@ -164,17 +164,19 @@ These conventions take precedence over [General C# code conventions](#General).
 These conventions take precedence over [General C# code conventions](#General) and [Godot Conventions](#Godot).
 
 ### Namespaces
+- Namespaces are `PascalCase`.
 - Namespaces should follow the pattern: `<Category>[.<Feature>][.<Subnamespace>]`.
-- Scripts created in the `Godot` editor should manually assign a namespace following the pattern: `<Category>.Scripts[.<Subnamespace>]`.
-  - `Category` indicates the subproject, such as `TOW`, `KludgeBox`, or another subproject potentially suitable for a separate library.
+  - `Category` indicates the subproject, such as `Tow`, `KludgeBox`, or another subproject potentially suitable for a separate library.
   - `Feature` indicates a common functional section of the subproject.
-    - For classes derived from built-in `Godot` classes, `Feature` should be `Scripts`.
+    - For classes derived from built-in `Godot` classes and represents simple game mechanic, `Feature` should be `Scripts`.
   - `Subnamespace` is generally not recommended for use, except for dividing `Scripts` into significant functional blocks like `Services`, `UI`, `Gameplay`, etc.
+- Namespace for scripts created in the `Godot` editor should be assigned manually.
 - Namespaces should depend on functional purpose rather than file system location.
 - In general, namespaces should not exceed a depth of 4 levels.
 
 ### File Structure
-- All source code is stored in the `Scripts` directory.
+- All source code is stored in the `src` directory.
+  - `src` directory must not be a namespace provider
 - Pre-prepared scenes are stored in `Scenes`.
 - Assets are stored in `Assets`, which includes:
   - `Audio` - for various sound files. It also includes:
