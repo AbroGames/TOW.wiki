@@ -169,7 +169,7 @@ These conventions take precedence over [General C# code conventions](#General) a
   - `Module` indicates the built-in subproject, such as `Tow`, `KludgeBox`, `AbroDraft`, `SomeOtherLibSources` or another module used and compiled to single assembly as-is, but potentially suitable for a separate library (assembly).
   - `Feature` indicates a common functional section of the subproject.
     - For classes derived from built-in `Godot` classes and represents simple game mechanic, `Feature` should be `Scripts`.
-  - The use of `Subnamespace` is generally not recommended, especially with `Scripts`, but it can be safely employed to group a large number of similar classes, such as multiple subclasses of one class, as seen in the case of network packets or events.
+  - The use of `Subnamespace` is generally not recommended, especially with `Scripts`, but it can be safely used to group a large number of similar classes, such as multiple subclasses of one class, as seen in the case of network packets or events.
 - Namespace for scripts created in the `Godot` editor should be assigned manually after creation.
 - Namespaces should depend on functional purpose rather than file system location. Disable `Namespace provider` feature for.
 - In general, namespaces should not exceed a depth of 4 levels.
